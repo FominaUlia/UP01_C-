@@ -1,0 +1,71 @@
+﻿<Window x:Class="WpfApp1.OrdersWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WpfApp1"
+        mc:Ignorable="d"
+        Title="Чудо Обувь — Управление заказами" Height="640" Width="960"
+        WindowStartupLocation="CenterScreen" Icon="Images/ЧудоОбувь.ico">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="220"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0" Margin="0,0,0,10">
+            <TextBlock Text="Список заказов" FontSize="20" FontWeight="Bold" VerticalAlignment="Center"/>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="Создать новый заказ" Margin="0,0,10,0" Click="NewOrderBtn_Click"/>
+                <Button x:Name="DeleteOrderBtn" Content="Удалить выбранный заказ" Background="#D9534F"
+                        Visibility="Collapsed" Click="DeleteOrderBtn_Click"/>
+            </StackPanel>
+        </Grid>
+
+        <!-- Верхняя таблица: список заказов -->
+        <DataGrid x:Name="OrdersGrid" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="True"
+                  SelectionMode="Single" SelectionChanged="OrdersGrid_SelectionChanged">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="№ заказа" Binding="{Binding NumberOrder}" Width="90"/>
+                <DataGridTextColumn Header="Дата заказа" Binding="{Binding OrderDate, StringFormat=dd.MM.yyyy HH:mm}" Width="150"/>
+                <DataGridTextColumn Header="ФИО клиента" Binding="{Binding ClientFullName}" Width="*"/>
+                <DataGridTextColumn Header="Общая сумма (руб.)" Binding="{Binding TotalSum, StringFormat=N2}" Width="160"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <!-- Панель редактирования заказа (отображается только Администратору) -->
+        <Border x:Name="AdminEditPanel" Grid.Row="2" Background="{StaticResource SecondaryBgBrush}"
+                Padding="10" Margin="0,12,0,8" Visibility="Collapsed">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="Редактирование даты заказа:" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                <DatePicker x:Name="OrderDatePicker" Width="150" Margin="0,0,10,0"/>
+                <Button Content="Сохранить дату" Margin="0,0,25,0" Click="SaveDateBtn_Click"/>
+                <Button Content="Удалить выбранную позицию" Background="#D9534F" Click="DeletePositionBtn_Click"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Нижняя таблица: состав выбранного заказа -->
+        <Grid Grid.Row="3" Margin="0,5,0,0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <TextBlock Grid.Row="0" Text="Состав выбранного заказа:" FontWeight="Bold" Margin="0,0,0,6"/>
+            <DataGrid x:Name="OrderItemsGrid" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Модель" Binding="{Binding ProductName}" Width="*"/>
+                    <DataGridTextColumn Header="Производство" Binding="{Binding ProductionName}" Width="160"/>
+                    <DataGridTextColumn Header="Размер" Binding="{Binding SizeValue}" Width="80"/>
+                    <DataGridTextColumn Header="Количество" Binding="{Binding Quantity}" Width="95"/>
+                    <DataGridTextColumn Header="Цена за ед." Binding="{Binding Price, StringFormat=N2}" Width="110"/>
+                    <DataGridTextColumn Header="Сумма" Binding="{Binding RowTotal, StringFormat=N2}" Width="110"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Grid>
+
+        <Button Grid.Row="4" Content="Назад" Background="#9E9E9E" HorizontalAlignment="Right" Margin="0,12,0,0" Click="BackBtn_Click"/>
+    </Grid>
+</Window>

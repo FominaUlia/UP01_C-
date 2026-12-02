@@ -1,0 +1,84 @@
+﻿<Window x:Class="WpfApp1.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WpfApp1"
+        mc:Ignorable="d"
+        Title="Чудо Обувь — Каталог товаров" Height="700" Width="1060"
+        WindowStartupLocation="CenterScreen" Icon="Images/ЧудоОбувь.ico">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="75"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Шапка с логотипом (без искажений), ФИО пользователя и кнопками навигации -->
+        <Border Grid.Row="0" Background="{StaticResource SecondaryBgBrush}" Padding="15,5">
+            <Grid>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Image Source="Images/ЧудоОбувь.png" Height="55" Stretch="Uniform" Margin="0,0,15,0"/>
+                    <TextBlock Text="Чудо Обувь" FontSize="24" FontWeight="Bold" VerticalAlignment="Center"/>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                    <TextBlock x:Name="UserFullNameText" Text="Гость" FontWeight="Bold" FontSize="15"
+                               VerticalAlignment="Center" Margin="0,0,15,0"/>
+                    <Button x:Name="OrdersBtn" Content="Управление заказами" Visibility="Collapsed" Margin="0,0,10,0" Click="OrdersBtn_Click"/>
+                    <Button x:Name="CartBtn" Content="Текущий заказ (0)" Visibility="Collapsed" Margin="0,0,10,0" Click="CartBtn_Click"/>
+                    <Button x:Name="AuthBtn" Content="Войти" Click="AuthBtn_Click"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Панель поиска, фильтрации и сортировки (только для авторизованных пользователей) -->
+        <Border x:Name="FilterPanel" Grid.Row="1" Background="#F5F5F5" Padding="15,10" Visibility="Collapsed">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="Поиск:" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                <TextBox x:Name="SearchTextBox" Width="250" Padding="4" Margin="0,0,20,0" TextChanged="FilterControl_Changed"/>
+
+                <TextBlock Text="Категория:" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                <ComboBox x:Name="CategoryComboBox" Width="190" Padding="4" Margin="0,0,20,0"
+                          DisplayMemberPath="Category1" SelectionChanged="FilterControl_Changed"/>
+
+                <TextBlock Text="Сортировка по цене:" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                <ComboBox x:Name="SortComboBox" Width="190" Padding="4" SelectionChanged="FilterControl_Changed">
+                    <ComboBoxItem Content="По умолчанию" IsSelected="True"/>
+                    <ComboBoxItem Content="По возрастанию"/>
+                    <ComboBoxItem Content="По убыванию"/>
+                </ComboBox>
+            </StackPanel>
+        </Border>
+
+        <!-- Список товаров строго по макету (клик по строке открывает карточку товара) -->
+        <ListBox x:Name="ProductsListBox" Grid.Row="2" Margin="15" HorizontalContentAlignment="Stretch"
+                 SelectionChanged="ProductsListBox_SelectionChanged">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <Border BorderBrush="#BDBDBD" BorderThickness="1" Background="{Binding CardColor}" Padding="10" Margin="0,0,0,8">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="130"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="200"/>
+                            </Grid.ColumnDefinitions>
+
+                            <Image Grid.Column="0" Source="{Binding Photo}" Width="110" Height="110" Stretch="Uniform"/>
+
+                            <StackPanel Grid.Column="1" Margin="15,0">
+                                <TextBlock Text="{Binding Header}" FontSize="16" FontWeight="Bold" TextWrapping="Wrap"/>
+                                <TextBlock Text="{Binding CategoryText}" Margin="0,4,0,0"/>
+                                <TextBlock Text="{Binding QuantityText}" Margin="0,4,0,0"/>
+                                <TextBlock Text="{Binding CompositionText}" TextWrapping="Wrap" Margin="0,4,0,0"/>
+                            </StackPanel>
+
+                            <TextBlock Grid.Column="2" Text="{Binding PriceText}" FontSize="16" FontWeight="Bold"
+                                       HorizontalAlignment="Right" VerticalAlignment="Center" TextWrapping="Wrap"/>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+    </Grid>
+</Window>
